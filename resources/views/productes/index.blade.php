@@ -19,8 +19,20 @@
             <tr>
                 <td>{{ $producte->sku }}</td>
                 <td>{{ $producte->nom }}</td>
-                <td>{{ $producte->plataforma->value }}</td>
-                <td>{{ $producte->categoria?->nom ?? '—' }}</td>
+                <td>
+                    <a href="{{ route('productes.plataforma', $producte->plataforma) }}">
+                        {{ $producte->plataforma->value }}
+                    </a>
+                </td>
+                <td>
+                    @if ($producte->categoria)
+                        <a href="{{ route('productes.categoria', $producte->categoria) }}">
+                            {{ $producte->categoria->nom }}
+                        </a>
+                    @else
+                        —
+                    @endif
+                </td>
                 <td class="text-end">{{ number_format($producte->preu_venda, 2, ',', '.') }} €</td>
             </tr>
         @empty

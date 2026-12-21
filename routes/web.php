@@ -6,7 +6,7 @@ use App\Http\Controllers\ProducteController;
 
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('home');
 });
 Route::get('/hola', function () {
     return 'Hola, PixelStock!';
