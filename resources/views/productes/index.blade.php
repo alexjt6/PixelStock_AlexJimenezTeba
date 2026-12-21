@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-    <h1 class="h3">Productes @isset($plataforma) - {{ $plataforma->value }}@endisset</h1>
+    <h1 class="h3">Productes @isset($plataforma) - {{ $plataforma->value }}@endisset @isset($categoria) - {{ $categoria->nom }}@endisset</h1>
     <p class="text-muted">{{ $productes->count() }} productes</p>
 
     <table class="table table-striped bg-white">

@@ -22,12 +22,14 @@
             {{-- MENÚ DE L'ERP: afegeix-hi un enllaç per cada mòdul que facis --}}
             {{-- Route::has evita que peti si la ruta encara no existeix --}}
             <ul class="navbar-nav me-auto">
-                @if (Route::has('productes.index'))
-                    <li class="nav-item"><a class="nav-link" href="{{ route('productes.index') }}">Productes</a></li>
-                @endif
-                @if (Route::has('categories.index'))
-                    <li class="nav-item"><a class="nav-link" href="{{ route('categories.index') }}">Categories</a></li>
-                @endif
+                @auth
+                    @if (Route::has('productes.index'))
+                        <li class="nav-item"><a class="nav-link" href="{{ route('productes.index') }}">Productes</a></li>
+                    @endif
+                    @if (Route::has('categories.index'))
+                        <li class="nav-item"><a class="nav-link" href="{{ route('categories.index') }}">Categories</a></li>
+                    @endif
+                @endauth
             </ul>
 
 
